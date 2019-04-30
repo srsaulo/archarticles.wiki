@@ -29,7 +29,7 @@ O keymap padrão do console é o US. Você pode listar os layouts disponíveis c
 # ls /usr/share/kbd/keymaps/**/*.map.gz
 ```
 
-Para modificar o layout, acrescente o nome do arquivo ao `loadkeys` omitindo o arquivo da extensão. Por exemplo, para definir o layout de teclado da Alemanha:
+Para modificar o layout, acrescente o nome do arquivo ao `loadkeys` omitindo a extensão do arquivo. Por exemplo, para definir o layout de teclado da Alemanha:
 
 ```bash
 # loadkeys de-latin1
