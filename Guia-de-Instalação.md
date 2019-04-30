@@ -7,10 +7,13 @@ Esse documento é um guia para instalação do Arch Linux com a imagem de instal
 
 ## Antes de instalar
 
-A mídia de instalação e a assinatura **[GnuPG](https://wiki.archlinux.org/index.php/GnuPG)** pode ser adquiridas na página de **[download](https://wiki.archlinux.org/index.php/GnuPG)** oficial.
+A mídia de instalação e a assinatura **[GnuPG](https://wiki.archlinux.org/index.php/GnuPG)** pode ser adquiridas na página de **[download](https://wiki.archlinux.org/index.php/GnuPG)** oficial. 
 
+**Verifique a assinatura**
 
-# Testando.
+Recomendamos verificar a assinatura antes de usar, especialmente quando o download é feito em mirror HTTP, onde os downloads são geralmente propensos a interceptações para servir como imagens maliciosas. Em um sistema com GnuPG instalado, baixe a assinatura PGP para o diretório contendo a ISO de instalação, e faça a verificação com:
+
 ```bash
-Olá entendo como isso funciona!
+$ gpg --keyserver-options auto-key-retrieve --verify archlinux-version-x86_64.iso.sig
 ```
+
