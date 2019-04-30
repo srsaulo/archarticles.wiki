@@ -95,3 +95,26 @@ Se você quer criar alguma pilha para block devices para **[LVM](https://wiki.ar
 |`/mnt/boot` ou `/mnt/efi`|`/dev/sdX1`|EFI System|256-512 MiB|
 |`/mnt`|`/dev/sdX2`|Linux|Espaço restante do dispositivo|
 |`swap`|`/dev/sdX3`|Linux swap|Maior que 512 MiB|
+
+**Formate as partições**
+
+Uma vez que foram criadas as partições, cada uma precisa ser formatada com o sistema de arquivos adequado. Por exemplo, se a partição raiz está em `/dev/sdX1` e o sistema de arquivos for `ext4` execute:
+
+```bash
+# mkfs.ext4 /dev/sdX1
+```
+
+Se você criou a partição para a memoria SWAP, inicialize agora com `mkswap`:
+```bash
+# mkswap /dev/sdX2
+# swapon /dev/sdX2
+```
+
+**Monte o sistema de arquivos**
+
+Monte o sistema de arquivos da partição raiz em `/mnt`, por exemplo:
+```bash
+# mount /dev/sdX1 /mnt
+```
+
+Crie qualquer ponto de montagem(como `/mnt/efi`) e monte suas partições correspondentes.
