@@ -17,3 +17,23 @@ Recomendamos verificar a assinatura antes de usar, especialmente quando o downlo
 $ gpg --keyserver-options auto-key-retrieve --verify archlinux-version-x86_64.iso.sig
 ```
 
+**Inicie no ambiente do Live System(Live CD)**
+
+O ambiente pode ser inicializado com uma unidade USB, através do disco óptico, pela rede com **[PXE](https://wiki.archlinux.org/index.php/PXE)** e etc.
+
+**Defina o layout do teclado**
+
+O keymap padrão do console é o US. Você pode listar os layouts disponíveis com:
+
+```bash
+# ls /usr/share/kbd/keymaps/**/*.map.gz
+```
+
+Para modificar o layout, acrescente o nome do arquivo ao `loadkeys` omitindo o arquivo da extensão. Por exemplo, para definir o layout de teclado da Alemanha:
+
+```bash
+# loadkeys de-latin1
+```
+
+Fontes do console estão localizadas em `/usr/share/kbd/consolefonts/` e podem ser definidas com `setfont`.
+
