@@ -37,3 +37,44 @@ Para modificar o layout, acrescente o nome do arquivo ao `loadkeys` omitindo o a
 
 Fontes do console estão localizadas em `/usr/share/kbd/consolefonts/` e podem ser definidas com `setfont`.
 
+**Verifique o modo de inicialização**
+
+Se o modo UEFI estiver habilitado na sua placa mãe, a ISO inicializará via **[systemd-boot](https://wiki.archlinux.org/index.php/Systemd-boot)**. Para verificar a lista de diretórios **[efivars](https://wiki.archlinux.org/index.php/Unified_Extensible_Firmware_Interface#UEFI_variables)**:
+
+```bash
+# ls /sys/firmware/efi/efivars
+```
+
+Se o diretório não existir, o sistema pode ser inicializado no modo legacy ou no modo CSM. Verifique o manual da sua placa mãe para obter detalhes sobre o modo de inicialização.
+
+**Verifique a conexão com a internet**
+
+Para verificar a disponibilidade de conexão com internet:
+
+```bash
+# ping -c 3 archlinux.org
+```
+
+**Atualize o relógio do sistema**
+
+Utilize `timedatectl` para garantir a precisão do relógio do sistema:
+
+```bash
+# timedatectl set-ntp true
+```
+
+Para verificar o status do serviço, utilize o comando `timedatectl status`.
+
+**Particione o disco**
+
+Quando reconhecido pelo Live CD, os discos são assinalados com **[block device](https://en.wikipedia.org/wiki/Device_file#Naming_conventions)** como `/dev/sda` ou `/dev/nvm0n1`. Para identificar esses dispositivos, utilize **[lsblk](https://wiki.archlinux.org/index.php/Device_file#lsblk)** ou fdisk.
+
+```bash
+# fdisk -l
+```
+
+Resultados terminados com `rom`, `loop` ou `airoot` podem ser ignorados.
+
+As seguintes partições são necessárias para um dispositivo escolhido:
+- Uma partição para o diretório raiz `/`
+- Se o **[modo UEFI](https://wiki.archlinux.org/index.php/Unified_Extensible_Firmware_Interface)** estiver habilitado, uma partição para **[EFI System](https://wiki.archlinux.org/index.php/EFI_system_partition)**
