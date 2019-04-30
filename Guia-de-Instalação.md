@@ -83,13 +83,13 @@ Se você quer criar alguma pilha para block devices para **[LVM](https://wiki.ar
 
 **Exemplo de particionamento**
 
-||Legacy com MBR|||
+||||Legacy com MBR|
 |:-:|:----------------------------:|:------------------:|:--------------------:|
 |Ponto de Montagem|Partição|Tipo de Partição|Tamanho sugerido|
 |`/mnt`|`/dev/sdX1`|Linux|Espaço restante do dispositivo|
 |`swap`|`/dev/sdX2`|Linux swap|Maior que 512 MiB|
 
-||UEFI com GPT|||
+||||UEFI com GPT|
 |:-:|:----------------------------:|:------------------:|:--------------------:|
 |Ponto de Montagem|Partição|Tipo de Partição|Tamanho sugerido|
 |`/mnt/boot` ou `/mnt/efi`|`/dev/sdX1`|EFI System|256-512 MiB|
