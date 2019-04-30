@@ -45,7 +45,7 @@ Se o modo UEFI estiver habilitado na sua placa mãe, a ISO inicializará via **[
 # ls /sys/firmware/efi/efivars
 ```
 
-Se o diretório não existir, o sistema pode ser inicializado no modo legacy ou no modo CSM. Verifique o manual da sua placa mãe para obter detalhes sobre o modo de inicialização.
+Se o diretório não existir, o sistema foi inicializado ou no modo legacy ou no modo CSM. Verifique o manual da sua placa mãe para obter detalhes sobre o modo de inicialização.
 
 **Verifique a conexão com a internet**
 
