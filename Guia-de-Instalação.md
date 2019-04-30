@@ -78,3 +78,20 @@ Resultados terminados com `rom`, `loop` ou `airoot` podem ser ignorados.
 As seguintes partições são necessárias para um dispositivo escolhido:
 - Uma partição para o diretório raiz `/`
 - Se o **[modo UEFI](https://wiki.archlinux.org/index.php/Unified_Extensible_Firmware_Interface)** estiver habilitado, uma partição para **[EFI System](https://wiki.archlinux.org/index.php/EFI_system_partition)**
+
+Se você quer criar alguma pilha para block devices para **[LVM](https://wiki.archlinux.org/index.php/LVM)**, **[System encryption](https://wiki.archlinux.org/index.php/LVM)** ou **[RAID](https://wiki.archlinux.org/index.php/RAID)** faça agora.
+
+**Exemplo de particionamento**
+
+||Legacy com MBR|||
+|:-:|:----------------------------:|:------------------:|:--------------------:|
+|Ponto de Montagem|Partição|Tipo de Partição|Tamanho sugerido|
+|`/mnt`|`/dev/sdX1`|Linux|Espaço restante do dispositivo|
+|`swap`|`/dev/sdX2`|Linux swap|Maior que 512 MiB|
+
+||UEFI com GPT|||
+|:-:|:----------------------------:|:------------------:|:--------------------:|
+|Ponto de Montagem|Partição|Tipo de Partição|Tamanho sugerido|
+|`/mnt/boot` ou `/mnt/efi`|`/dev/sdX1`|EFI System|256-512 MiB|
+|`/mnt`|`/dev/sdX2`|Linux|Espaço restante do dispositivo|
+|`swap`|`/dev/sdX3`|Linux swap|Maior que 512 MiB|
