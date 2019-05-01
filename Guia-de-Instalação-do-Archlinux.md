@@ -4,6 +4,7 @@ Esse documento é um guia para instalação do Arch Linux com a imagem oficial i
 **Conteúdo**
 
 - [1. Antes de instalar](#antes-de-instalar)
+- [2. Instalação](#instalação)
 
 ## Antes de instalar
 
@@ -118,3 +119,14 @@ Monte o sistema de arquivos da partição raiz em `/mnt`, por exemplo:
 ```
 
 Crie qualquer ponto de montagem(como `/mnt/efi`) e monte suas partições correspondentes.
+
+## Instalação
+
+**Selecione o espelho de rede**
+
+Pacotes podem ser instalados através de servidores espelhos, dos quais são definidos em `/etc/pacman.d/mirrorlist`. No Live CD, todos os espelhos estão habilitados e são escolhidos por status e velocidade no momento em que a imagem de instalação foi criada.
+
+Os espelhos colocados na parte de cima da lista tem prioridade na hora de realizar o download dos pacotes. Você pode querer editar esse arquivo de acordo com o seu desejo movendo o espelho da sua região geográfica para o topo da lista "Ou utilizando qualquer critério da sua preferência".
+
+Esse arquivo será copiado para o novo sistema pelo pacstrap, então confira se está certo da sua decisão.
+
