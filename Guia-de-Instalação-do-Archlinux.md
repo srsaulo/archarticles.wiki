@@ -5,6 +5,7 @@ Esse documento é um guia para instalação do Arch Linux com a imagem oficial i
 
 - [1. Antes de instalar](#antes-de-instalar)
 - [2. Instalação](#instalação)
+- [3. Configurando o sistema](#configurando-o-sistema)
 
 ## Antes de instalar
 
@@ -128,5 +129,112 @@ Pacotes podem ser instalados através de servidores espelhos, dos quais são def
 
 Os espelhos colocados na parte de cima da lista tem prioridade na hora de realizar o download dos pacotes. Você pode querer editar esse arquivo de acordo com o seu desejo movendo o espelho da sua região geográfica para o topo da lista "Ou utilizando qualquer critério da sua preferência".
 
-Esse arquivo será copiado para o novo sistema pelo pacstrap, então confira se está certo da sua decisão.
+Esse arquivo será copiado para o novo sistema pelo pacstrap, então confira se o arquivo foi modificado corretamente.
 
+**Instale o grupo de pacotes base**
+
+Utilize o script **[pacstrap](https://git.archlinux.org/arch-install-scripts.git/tree/pacstrap.in)** para instalar o pacote do grupo `base`:
+
+```bash
+# pacstrap /mnt base
+``` 
+
+Esse grupo não contém todas as ferramentas de instalação do Live System, como `btrfs-progs` ou firmware wireless especifico, para instalar pacotes e outros grupos como `base-devel` adicione o nome ao pacstrap(separado por espaço) ou adicione de forma individual com o pacman após o passo do **[chroot](https://wiki.archlinux.org/index.php/Installation_guide#Chroot)**.
+
+## Configurando o sistema
+
+**Fstab**
+
+Gere um arquivo **[fstab](https://wiki.archlinux.org/index.php/Fstab)**(Escolha `-U` ou `-L` para definir por **[UUID](https://wiki.archlinux.org/index.php/Persistent_block_device_naming#by-uuid)** ou label, respectivamente):
+
+```bash
+# genfstab -U /mnt >> /mnt/etc/fstab
+```
+
+Verifique o resultado no arquivo `/mnt/etc/fstab` logo após, e edite em caso de erros.
+
+**Chroot**
+
+**[Troque a raiz](https://wiki.archlinux.org/index.php/Chroot)** dentro do novo sistema:
+
+```bash
+# arch-chroot /mnt
+```
+
+**Zona horária**
+
+Defina a zona horária:
+
+```bash
+# ln -sf /usr/share/zoneinfo/Regiao/Cidade /etc/localtime
+```
+
+Execute o seguinte comando `hwclock` para gerar o arquivo `/etc/adjtime`:
+
+```bash
+# hwclock --systohc
+```
+
+Esse comando assume que o relógio da placa mãe(ou do Hardware) esteja definido como UTC.
+
+**Localização**
+
+Desfaça o comentário dos locais necessários em `/etc/locale.gen` - exemplo de uma localização Americana não comentada `en_US.UTF-8 UTF-8` -, e gere o arquivo com:
+
+```bash
+# locale-gen 
+```
+
+Crie o arquivo `locale.conf`, e defina a variável `LANG` de acordo com a sua Localização:
+
+```bash
+# echo 'LANG=en_US.UTF-8' >> /etc/locale.conf
+```
+
+Se você definiu o seu layout de teclado padrão, faça as mudanças referentes ao console em `vconsole.conf`:
+
+```bash
+# echo 'KEYMAP=de-latin1' >> /etc/vconsole.conf
+```
+
+**Configuração de Rede**
+
+Crie o arquivo **[hostname](https://wiki.archlinux.org/index.php/Network_configuration#Set_the_hostname)**:
+
+```bash
+# echo 'myhostname' >> /etc/hostname
+```
+
+Adicione entradas correspondentes no arquivo `/etc/hosts`:
+
+```bash
+127.0.0.1     localhost
+::1           localhost
+127.0.1.1     myhostname.localdomain     myhostname
+```
+
+Atenção farei um artigo complementar para esse conteúdo, isso é o bastante para novas instalações onde não ocorreram erro com a conexão de internet. Se você encontrou dificuldades fique com o artigo completo em inglês para novos ambientes instalados **[network configuration](https://wiki.archlinux.org/index.php/Network_configuration)**.
+
+**Initramfs**
+
+Geralmente criar um novo initramfs não é necessário, porque o **[mkinitcpio](https://wiki.archlinux.org/index.php/Mkinitcpio)** é executado durante a instalação do pacote `linux` com pacstrap. Para LVM, System encryption ou RAID, modifique `mkinitcpio` e recrie a imagem do initramfs:
+
+```bash
+# mkinitcpio -p linux
+```
+
+**Senha de usuário Root**
+
+Defina a senha de usuário ROOT:
+
+```bash
+# passwd
+```
+
+**Boot loader**
+
+Atenção farei um artigo complementar para esse conteúdo. Fique com o artigo completo em inglês para instalação do seu **[boot loader](https://wiki.archlinux.org/index.php/Arch_boot_process#Boot_loader)** favorito.
+
+**Reinicie**
+
+Saia do ambiente chroot digitando `exit` e teclando `enter` ou pressione `Ctrl + D`. Opcionalmente você pode desmontar todas as partições com `umount -R /mnt`: A vantagem em desmontar manualmente é que você pode encontrar partições ocupadas e encontrar o motivo com `fuser`. Finalmente reinicie a maquina com o `reboot` e teclando `enter`. Qualquer partição que estiver ocupada será desmontada automáticamente pelo `systemd`. Lembre-se de remover a sua mídia de instalação e fazer o login no seu novo ambiente com a conta de `root`.
