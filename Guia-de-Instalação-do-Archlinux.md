@@ -237,7 +237,11 @@ Atenção farei um artigo complementar para esse conteúdo. Fique com o artigo c
 
 **Reinicie**
 
-Saia do ambiente chroot digitando `exit` e teclando `enter` ou pressione `Ctrl + D`. Opcionalmente você pode desmontar todas as partições com `umount -R /mnt`: A vantagem em desmontar manualmente é que você pode encontrar partições ocupadas e encontrar o motivo com `fuser`. Finalmente reinicie a maquina digitando `reboot` e teclando `enter` qualquer partição que estiver ocupada será desmontada automaticamente pelo `systemd`. Lembre-se de remover a sua mídia de instalação e fazer o login no seu novo ambiente com a conta de `root`.
+Saia do ambiente chroot digitando `exit` e teclando `enter` ou pressione `Ctrl + D`. 
+
+Opcionalmente você pode desmontar todas as partições com `umount -R /mnt`: A vantagem em desmontar manualmente é que você pode encontrar partições ocupadas e encontrar o motivo com `fuser`. 
+
+Finalmente reinicie a maquina digitando `reboot` e teclando `enter` qualquer partição que estiver ocupada será desmontada automaticamente pelo `systemd`. Lembre-se de remover a sua mídia de instalação e fazer o login no seu novo ambiente com a conta de `root`.
 
 **Pós instalação**
 
