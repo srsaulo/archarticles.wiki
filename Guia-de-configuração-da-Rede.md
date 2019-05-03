@@ -12,3 +12,4 @@ Para resolver alguns dos problemas comuns, faremos algumas perguntas básicas pa
 * 5 - Você consegue acessar qualquer endereço de rede local(por exemplo: o `gateway padrão`)?
 * 6 - Você consegue acessar qualquer endereço de rede pública(por exemplo: `8.8.8.8`)?
 * 7 - Você consegue acessar qualquer endereço de rede pública pela URL(por exemplo: `archlinux.org`)?
+
